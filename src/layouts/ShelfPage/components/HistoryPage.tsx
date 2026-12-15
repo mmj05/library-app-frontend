@@ -22,8 +22,8 @@ export const HistoryPage = () => {
     useEffect(() => {
         const fetchUserHistory = async () => {
             if (authState && authState.isAuthenticated && authState.user?.email) {
-                const historyResponseJson = await apiService.getHistory(authState.user.email, currentPage - 1, 5);
-                setHistories(historyResponseJson._embedded.histories);
+                const historyResponseJson = await apiService.getHistory(currentPage - 1, 5);
+                setHistories(historyResponseJson.content);
                 setTotalPages(historyResponseJson.page.totalPages);
             }
             setIsLoadingHistory(false);

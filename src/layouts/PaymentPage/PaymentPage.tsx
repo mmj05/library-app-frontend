@@ -15,7 +15,7 @@ export const PaymentPage = () => {
     useEffect(() => {
         const fetchFees = async () => {
             if (authState && authState.isAuthenticated && authState.user?.email) {
-                const paymentResponseJson = await apiService.getFees(authState.user.email);
+                const paymentResponseJson = await apiService.getFees();
                 setFees(paymentResponseJson.amount);
                 setLoadingFees(false);
             }

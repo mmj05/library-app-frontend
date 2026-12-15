@@ -26,6 +26,17 @@ interface PaginatedResponse<T> {
     };
 }
 
+// Shape returned by our own paginated controller endpoints
+interface PageResponse<T> {
+    content: T[];
+    page: {
+        totalElements: number;
+        totalPages: number;
+        size: number;
+        number: number;
+    };
+}
+
 interface LoginResponse {
     token: string;
     email: string;
@@ -197,8 +208,9 @@ class ApiService {
     }
 
     // Messages endpoints
-    async getMessages(userEmail: string, page = 0, size = 5): Promise<PaginatedResponse<any>> {
-        return this.get(`/messages/search/findByUserEmail?userEmail=${userEmail}&page=${page}&size=${size}`);
+    // The server takes the user from the JWT, so no email is sent
+    async getMessages(page = 0, size = 5): Promise<PageResponse<any>> {
+        return this.get(`/messages/secure/mine?page=${page}&size=${size}`);
     }
 
     async postMessage(title: string, question: string): Promise<void> {
@@ -225,8 +237,8 @@ class ApiService {
         return this.delete(`/admin/secure/delete/book?bookId=${bookId}`);
     }
 
-    async getAdminMessages(page = 0, size = 5): Promise<PaginatedResponse<any>> {
-        return this.get(`/messages/search/findByClosed?closed=false&page=${page}&size=${size}`);
+    async getAdminMessages(page = 0, size = 5): Promise<PageResponse<any>> {
+        return this.get(`/admin/secure/messages/open?page=${page}&size=${size}`);
     }
 
     async respondToMessage(id: number, response: string): Promise<void> {
@@ -234,8 +246,8 @@ class ApiService {
     }
 
     // Payment endpoints
-    async getFees(userEmail: string): Promise<FeesResponse> {
-        return this.get(`/payments/search/findByUserEmail?userEmail=${userEmail}`);
+    async getFees(): Promise<FeesResponse> {
+        return this.get('/payment/secure/fees');
     }
 
     async createPaymentIntent(amount: number, currency: string, userEmail: string): Promise<PaymentIntentResponse> {
@@ -251,8 +263,8 @@ class ApiService {
     }
 
     // History endpoints
-    async getHistory(userEmail: string, page = 0, size = 5): Promise<PaginatedResponse<any>> {
-        return this.get(`/histories/search/findBooksByUserEmail?userEmail=${userEmail}&page=${page}&size=${size}`);
+    async getHistory(page = 0, size = 5): Promise<PageResponse<any>> {
+        return this.get(`/histories/secure/mine?page=${page}&size=${size}`);
     }
 }
 

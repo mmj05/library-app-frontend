@@ -28,7 +28,7 @@ export const AdminMessages = () => {
         const fetchUserMessages = async () => {
             if (authState && authState.isAuthenticated) {
                 const messagesResponseJson = await apiService.getAdminMessages(currentPage - 1, messagesPerPage);
-                setMessages(messagesResponseJson._embedded.messages);
+                setMessages(messagesResponseJson.content);
                 setTotalPages(messagesResponseJson.page.totalPages);
             }
             setIsLoadingMessages(false);

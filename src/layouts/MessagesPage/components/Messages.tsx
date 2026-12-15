@@ -21,8 +21,8 @@ export const Messages = () => {
     useEffect(() => {
         const fetchUserMessages = async () => {
             if (authState && authState?.isAuthenticated && authState.user?.email) {
-                const messagesResponseJson = await apiService.getMessages(authState.user.email, currentPage - 1, messagesPerPage);
-                setMessages(messagesResponseJson._embedded.messages);
+                const messagesResponseJson = await apiService.getMessages(currentPage - 1, messagesPerPage);
+                setMessages(messagesResponseJson.content);
                 setTotalPages(messagesResponseJson.page.totalPages);
             }
             setIsLoadingMessages(false);
