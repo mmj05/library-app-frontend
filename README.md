@@ -1,156 +1,75 @@
-# Library Management System - Frontend
+# Lendly: Frontend
 
-A modern, responsive React-TypeScript frontend for a comprehensive library management system. This application provides an intuitive interface for users to browse, checkout, and manage books, while offering administrators powerful tools for library management.
+React + TypeScript single-page app for the Lendly library management system. Live at https://d1xkx3ojykrl9.cloudfront.net. See the [top-level README](https://github.com/mmj05/library-app) for the full architecture.
 
-## 🚀 Features
+Backend API: [library-app-backend](https://github.com/mmj05/library-app-backend).
 
-### User Features
-- **📚 Book Browsing & Search**: Browse books by category or search by title/author
-- **📖 Book Details & Reviews**: View detailed book information and read/write reviews
-- **✅ Book Checkout System**: Checkout up to 5 books with due date tracking
-- **🔄 Loan Management**: View current loans, renew books, and return books
-- **📈 Reading History**: Track borrowing history and past activities
-- **💳 Fee Payment**: Pay outstanding fees using Stripe integration
-- **💬 Messaging**: Communicate with library administrators
+> **Payments are simulated.** The fee page walks through a payment flow, but no card is charged and no payment provider is called. Paying a fee just clears the balance.
 
-### Admin Features
-- **📚 Book Management**: Add new books and manage inventory quantities
-- **📊 Library Dashboard**: Monitor library operations and user activities
-- **💬 Message Center**: Respond to user inquiries and manage communications
+## Features
 
-### Authentication & Security
-- **🔐 JWT Authentication**: Secure login/registration system
-- **🛡️ Protected Routes**: Role-based access control (User/Admin)
-- **🔄 Auto-Logout**: Automatic session management
+**Members**
+- Browse and search books by title or category
+- Generated cover art for every book (`layouts/Utils/BookCover.tsx` draws an SVG from the title, author and category; uploaded images are still used when present)
+- Book details, star ratings and reviews
+- Check out up to 5 books, renew, return, and view borrowing history
+- Message the library, with an unread badge in the navbar when an admin replies
 
-## 🛠️ Technologies Used
+**Admins**
+- Add books, change copy counts, delete books
+- Answer member questions, with a badge for new questions
 
-- **Frontend Framework**: React 18 with TypeScript
-- **Routing**: React Router DOM
-- **HTTP Client**: Axios with request/response interceptors
-- **Payment Processing**: Stripe React integration
-- **Styling**: Bootstrap 5 with custom CSS
-- **State Management**: React Context API
-- **Build Tool**: Create React App
+## Tech
 
-## 📦 Installation & Setup
+React 18, TypeScript, React Router, Axios (with a JWT interceptor), Bootstrap 5, React Context for auth and unread counts, Create React App.
 
-### Prerequisites
-- Node.js (v16 or higher)
-- npm or yarn
-- Library Management Backend API running
+## Run locally
 
-### Steps
+Prerequisites: Node 18+ and the backend running on port 8080 (see the backend README).
 
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd library-app-frontend
-   ```
+```bash
+npm install
+REACT_APP_API=http://localhost:8080/api npm start
+```
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
+Open http://localhost:3000.
 
-3. **Environment Configuration**
-   - Create a `.env` file in the root directory
-   - Configure the backend API URL:
-     ```env
-     REACT_APP_API_BASE_URL=http://localhost:8080/api
-     ```
+`REACT_APP_API` is the API base URL. In production it is `/api`, because CloudFront serves the app and the API from one domain.
 
-4. **Start the development server**
-   ```bash
-   npm start
-   ```
+## Scripts
 
-5. **Access the application**
-   - Open your browser and navigate to `http://localhost:3000`
+| Command | What it does |
+|---|---|
+| `npm start` | Dev server with hot reload |
+| `npm run build` | Production build into `build/` |
+| `npx tsc --noEmit` | Type check (also run in CI) |
+| `npm test` | Test runner |
 
-## 🏗️ Project Structure
+## Project structure
 
 ```
 src/
-├── Auth/                    # Authentication components
-├── components/              # Reusable components
-├── context/                 # React Context providers
-├── Images/                  # Static images and assets
-├── layouts/                 # Page layouts and major components
-│   ├── BookCheckoutPage/    # Book details and checkout
-│   ├── HomePage/            # Landing page components
-│   ├── ManageLibraryPage/   # Admin management tools
-│   ├── MessagesPage/        # User-admin messaging
-│   ├── NavbarAndFooter/     # Navigation components
-│   ├── PaymentPage/         # Stripe payment integration
-│   ├── SearchBooksPage/     # Book search functionality
-│   ├── ShelfPage/           # User's borrowed books
-│   └── Utils/               # Utility components
-├── lib/                     # API configuration and services
-├── models/                  # TypeScript interfaces and models
-└── App.tsx                  # Main application component
+├── Auth/                  # Login and register forms
+├── components/            # ProtectedRoute
+├── context/               # AuthContext (JWT session), UnreadContext (message badges)
+├── layouts/
+│   ├── HomePage/
+│   ├── SearhBooksPage/    # Search and filter
+│   ├── BookCheckoutPage/  # Details, reviews, checkout
+│   ├── ShelfPage/         # Current loans and history
+│   ├── MessagesPage/      # Ask the library, view responses
+│   ├── ManageLibraryPage/ # Admin: add book, quantities, messages
+│   ├── PaymentPage/       # Simulated fee payment
+│   ├── NavbarAndFooter/
+│   └── Utils/             # BookCover, UnreadBadge, pagination, spinners
+├── lib/                   # API config and ApiService (axios)
+└── models/                # TypeScript models
 ```
 
-## 🔧 Available Scripts
+## Authentication
 
-- `npm start` - Runs the app in development mode
-- `npm build` - Builds the app for production
-- `npm test` - Launches the test runner
-- `npm eject` - Ejects from Create React App (irreversible)
+Login returns a JWT that is stored in `localStorage` and attached to every request by an Axios interceptor. `ProtectedRoute` guards member pages and the admin page. An expired or rejected token logs the user out.
 
-## 🔐 Authentication Flow
+## Deploying
 
-The application uses JWT-based authentication with the following features:
-- User registration and login
-- Automatic token management
-- Protected routes for authenticated users
-- Admin-only routes for administrative functions
-- Automatic logout on token expiration
-
-## 💳 Payment Integration
-
-Stripe integration for fee payments:
-- Secure card processing
-- Real-time payment validation
-- Mock payment support for development
-- Automatic fee calculation and tracking
-
-## 🌐 API Integration
-
-The frontend communicates with a Spring Boot backend through a centralized API service that handles:
-- Authentication endpoints
-- Book management operations
-- User loan and history tracking
-- Payment processing
-- Administrative functions
-
-## 📱 Responsive Design
-
-The application is fully responsive and optimized for:
-- Desktop computers
-- Tablets
-- Mobile devices
-
-## 🔍 Key Components
-
-- **BookCheckoutPage**: Detailed book view with checkout and review functionality
-- **SearchBooksPage**: Advanced book search with filtering
-- **ShelfPage**: Personal library with loan management
-- **ManageLibraryPage**: Admin dashboard for library management
-- **PaymentPage**: Stripe-powered payment processing
-- **MessagesPage**: User-admin communication center
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-
-## 🔗 Related Projects
-
-- [Library Management Backend](https://github.com/mmj05/library-app-backend) - Spring Boot REST API
-
-
+CI type-checks and builds on every push. Deployment is manual: build with `REACT_APP_API=/api`, sync `build/` to the S3 bucket, and invalidate the CloudFront distribution.
