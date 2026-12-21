@@ -6,6 +6,8 @@ class MessageModel {
     adminEmail?: string;
     response?: string;
     closed?: boolean;
+    adminRead?: boolean;
+    userRead?: boolean;
 
     constructor(title: string, question: string) {
         this.title = title;

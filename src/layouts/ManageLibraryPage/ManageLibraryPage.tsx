@@ -4,9 +4,12 @@ import { Redirect } from 'react-router-dom';
 import { AdminMessages } from './components/AdminMessages';
 import { AddNewBook } from './components/AddNewBook';
 import { ChangeQuantityOfBooks } from './components/ChangeQuantityOfBooks';
+import { useUnread } from '../../context/UnreadContext';
+import { UnreadBadge } from '../Utils/UnreadBadge';
 
 export const ManageLibraryPage = () => {
     const { authState } = useAuth();
+    const { adminUnread } = useUnread();
 
     const [changeQuantityOfBooksClick, setChangeQuantityOfBooksClick] =
         useState(false);
@@ -75,6 +78,7 @@ export const ManageLibraryPage = () => {
                             aria-selected='false'
                         >
                             Messages
+                            <UnreadBadge count={adminUnread} label='new questions' />
                         </button>
                     </div>
                 </nav>

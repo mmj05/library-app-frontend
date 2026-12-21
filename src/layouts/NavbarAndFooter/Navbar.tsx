@@ -1,9 +1,12 @@
 import { Link, NavLink } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { SpinnerLoading } from '../Utils/SpinnerLoading';
+import { useUnread } from '../../context/UnreadContext';
+import { UnreadBadge } from '../Utils/UnreadBadge';
 
 export const Navbar = () => {
     const { authState, logout } = useAuth();
+    const { userUnread, adminUnread } = useUnread();
 
     if (authState.isLoading) {
         return <SpinnerLoading />;
@@ -54,6 +57,14 @@ export const Navbar = () => {
                         )}
                         {authState.isAuthenticated && (
                             <li className='nav-item'>
+                                <NavLink className='nav-link' to='/messages'>
+                                    Messages
+                                    <UnreadBadge count={userUnread} label='unread responses' />
+                                </NavLink>
+                            </li>
+                        )}
+                        {authState.isAuthenticated && (
+                            <li className='nav-item'>
                                 <NavLink className='nav-link' to='/fees'>
                                     Pay fees
                                 </NavLink>
@@ -64,6 +75,7 @@ export const Navbar = () => {
                                 <li className='nav-item'>
                                     <NavLink className='nav-link' to='/admin'>
                                         Admin
+                                        <UnreadBadge count={adminUnread} label='new questions' />
                                     </NavLink>
                                 </li>
                             )}

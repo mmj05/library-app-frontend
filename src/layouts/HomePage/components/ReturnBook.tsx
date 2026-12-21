@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import BookModel from '../../../models/BookModel';
+import { BookCover } from '../../Utils/BookCover';
 
 export const ReturnBook: React.FC<{ book: BookModel }> = (props) => {
     return (
@@ -13,12 +14,7 @@ export const ReturnBook: React.FC<{ book: BookModel }> = (props) => {
                         alt='book'
                     />
                 ) : (
-                    <img
-                        src={require('../../../Images/BooksImages/book-luv2code-1000.png')}
-                        width='151'
-                        height='233'
-                        alt='book'
-                    />
+                    <BookCover title={props.book.title} author={props.book.author} category={props.book.category} width={151} height={233} />
                 )}
 
                 <h6 className='mt-2'>{props.book.title}</h6>

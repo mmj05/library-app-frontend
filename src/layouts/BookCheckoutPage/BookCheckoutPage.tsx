@@ -9,6 +9,7 @@ import { LatestReviews } from './LatestReviews';
 import { useParams } from 'react-router-dom';
 import ReviewRequestModel from '../../models/ReviewRequestModel';
 import { apiService } from '../../lib/apiService';
+import { BookCover } from '../Utils/BookCover';
 
 export const BookCheckoutPage = () => {
     const { authState } = useAuth();
@@ -294,12 +295,7 @@ export const BookCheckoutPage = () => {
                                 alt='Book'
                             />
                         ) : (
-                            <img
-                                src={require('./../../Images/BooksImages/book-luv2code-1000.png')}
-                                width='226'
-                                height='349'
-                                alt='Book'
-                            />
+                            <BookCover title={book?.title} author={book?.author} category={book?.category} width={226} height={349} />
                         )}
                     </div>
                     <div className='col-4 col-md-4 container'>
@@ -346,12 +342,7 @@ export const BookCheckoutPage = () => {
                             alt='Book'
                         />
                     ) : (
-                        <img
-                            src={require('./../../Images/BooksImages/book-luv2code-1000.png')}
-                            width='226'
-                            height='349'
-                            alt='Book'
-                        />
+                        <BookCover title={book?.title} author={book?.author} category={book?.category} width={226} height={349} />
                     )}
                 </div>
                 <div className='mt-4'>

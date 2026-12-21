@@ -4,9 +4,13 @@ import MessageModel from '../../../models/MessageModel';
 import { SpinnerLoading } from '../../Utils/SpinnerLoading';
 import { Pagination } from '../../Utils/Pagination';
 import { apiService } from '../../../lib/apiService';
+import { useUnread } from '../../../context/UnreadContext';
 
 export const Messages = () => {
     const { authState } = useAuth();
+    const { userUnread, refreshUnread } = useUnread();
+    // Responses that were unread when loaded stay highlighted even after they are marked read
+    const [newIds, setNewIds] = useState<Set<number>>(new Set());
     const [isLoadingMessages, setIsLoadingMessages] = useState(true);
     const [httpError, setHttpError] = useState(null);
 
@@ -24,6 +28,19 @@ export const Messages = () => {
                 const messagesResponseJson = await apiService.getMessages(currentPage - 1, messagesPerPage);
                 setMessages(messagesResponseJson.content);
                 setTotalPages(messagesResponseJson.page.totalPages);
+
+                const unseen: number[] = messagesResponseJson.content
+                    .filter((m: MessageModel) => m.userRead === false && m.id !== undefined)
+                    .map((m: MessageModel) => m.id as number);
+                if (unseen.length > 0 || userUnread > 0) {
+                    setNewIds((prev) => {
+                        const next = new Set(prev);
+                        unseen.forEach((id) => next.add(id));
+                        return next;
+                    });
+                    await apiService.markMessagesRead();
+                    await refreshUnread();
+                }
             }
             setIsLoadingMessages(false);
         };
@@ -32,7 +49,7 @@ export const Messages = () => {
             setHttpError(error.messages);
         });
         window.scrollTo(0, 0);
-    }, [authState, currentPage, messagesPerPage]);
+    }, [authState, currentPage, messagesPerPage, userUnread, refreshUnread]);
 
     if (isLoadingMessages) {
         return <SpinnerLoading />;
@@ -58,6 +75,9 @@ export const Messages = () => {
                             <div className='card mt-2 shadow p-3 bg-body rounded'>
                                 <h5>
                                     Case #{message.id}: {message.title}
+                                    {message.id !== undefined && newIds.has(message.id) && (
+                                        <span className='badge bg-danger ms-2'>New response</span>
+                                    )}
                                 </h5>
                                 <h6>{message.userEmail}</h6>
                                 <p>{message.question}</p>

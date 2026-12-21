@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import ShelfCurrentLoans from '../../../models/ShelfCurrentLoans';
 import { SpinnerLoading } from '../../Utils/SpinnerLoading';
+import { BookCover } from '../../Utils/BookCover';
 import { LoansModal } from './LoansModal';
 import { apiService } from '../../../lib/apiService';
 
@@ -74,12 +75,7 @@ export const Loans = () => {
                                                 alt='Book'
                                             />
                                         ) : (
-                                            <img
-                                                src={require('./../../../Images/BooksImages/book-luv2code-1000.png')}
-                                                width='226'
-                                                height='349'
-                                                alt='Book'
-                                            />
+                                            <BookCover title={shelfCurrentLoan.book?.title} author={shelfCurrentLoan.book?.author} category={shelfCurrentLoan.book?.category} width={226} height={349} />
                                         )}
                                     </div>
                                     <div className='col-4 col-md-4 container'>
@@ -193,12 +189,7 @@ export const Loans = () => {
                                             alt='Book'
                                         />
                                     ) : (
-                                        <img
-                                            src={require('./../../../Images/BooksImages/book-luv2code-1000.png')}
-                                            width='226'
-                                            height='349'
-                                            alt='Book'
-                                        />
+                                        <BookCover title={shelfCurrentLoan.book?.title} author={shelfCurrentLoan.book?.author} category={shelfCurrentLoan.book?.category} width={226} height={349} />
                                     )}
                                 </div>
                                 <div className='mt-3 text-center'>

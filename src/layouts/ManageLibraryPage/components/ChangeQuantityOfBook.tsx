@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import BookModel from '../../../models/BookModel';
 import { apiService } from '../../../lib/apiService';
+import { BookCover } from '../../Utils/BookCover';
 
 export const ChangeQuantityOfBook: React.FC<{
     book: BookModel;
@@ -49,12 +50,7 @@ export const ChangeQuantityOfBook: React.FC<{
                                 alt='Book'
                             />
                         ) : (
-                            <img
-                                src={require('./../../../Images/BooksImages/book-luv2code-1000.png')}
-                                width='123'
-                                height='196'
-                                alt='Book'
-                            />
+                            <BookCover title={props.book.title} author={props.book.author} category={props.book.category} width={123} height={196} />
                         )}
                     </div>
                     <div className='d-lg-none d-flex justify-content-center align-items-center'>
@@ -66,12 +62,7 @@ export const ChangeQuantityOfBook: React.FC<{
                                 alt='Book'
                             />
                         ) : (
-                            <img
-                                src={require('./../../../Images/BooksImages/book-luv2code-1000.png')}
-                                width='123'
-                                height='196'
-                                alt='Book'
-                            />
+                            <BookCover title={props.book.title} author={props.book.author} category={props.book.category} width={123} height={196} />
                         )}
                     </div>
                 </div>

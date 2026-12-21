@@ -5,6 +5,7 @@ import HistoryModel from '../../../models/HistoryModel';
 import { Pagination } from '../../Utils/Pagination';
 import { SpinnerLoading } from '../../Utils/SpinnerLoading';
 import { apiService } from '../../../lib/apiService';
+import { BookCover } from '../../Utils/BookCover';
 
 export const HistoryPage = () => {
     
@@ -65,16 +66,14 @@ export const HistoryPage = () => {
                                         {history.img ? 
                                             <img src={history.img} width='123' height='196' alt='Book' />
                                             :
-                                            <img src={require('./../../../Images/BooksImages/book-luv2code-1000.png')} 
-                                                width='123' height='196' alt='Default'/>
+                                            <BookCover title={history.title} author={history.author} width={123} height={196} />
                                         }
                                     </div>
                                     <div className='d-lg-none d-flex justify-content-center align-items-center'>
                                         {history.img ? 
                                             <img src={history.img} width='123' height='196' alt='Book' />
                                             :
-                                            <img src={require('./../../../Images/BooksImages/book-luv2code-1000.png')} 
-                                                width='123' height='196' alt='Default'/>
+                                            <BookCover title={history.title} author={history.author} width={123} height={196} />
                                         }
                                     </div>
                                 </div>

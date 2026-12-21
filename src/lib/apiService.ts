@@ -220,7 +220,23 @@ class ApiService {
         });
     }
 
+    async getUnreadMessageCount(): Promise<{ count: number }> {
+        return this.get('/messages/secure/unread-count');
+    }
+
+    async markMessagesRead(): Promise<void> {
+        return this.put('/messages/secure/mark-read');
+    }
+
     // Admin endpoints
+    async getAdminUnreadMessageCount(): Promise<{ count: number }> {
+        return this.get('/admin/secure/messages/unread-count');
+    }
+
+    async markAdminMessagesRead(): Promise<void> {
+        return this.put('/admin/secure/messages/mark-read');
+    }
+
     async addBook(bookData: BookData): Promise<void> {
         return this.post('/admin/secure/add/book', bookData);
     }
