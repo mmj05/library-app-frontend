@@ -2,6 +2,10 @@ import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { Link, useHistory } from 'react-router-dom';
 
+// Public, low-privilege demo account so visitors can try the app in one click.
+const DEMO_EMAIL = process.env.REACT_APP_DEMO_EMAIL || 'demo@lendly.dev';
+const DEMO_PASSWORD = process.env.REACT_APP_DEMO_PASSWORD || 'ZPLIUIEioM2QbHx7Q';
+
 const LoginForm: React.FC = () => {
     const { login } = useAuth();
     const history = useHistory();
@@ -19,13 +23,12 @@ const LoginForm: React.FC = () => {
         });
     };
 
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault();
+    const signIn = async (email: string, password: string) => {
         setIsLoading(true);
         setError('');
 
         try {
-            await login(formData.email, formData.password);
+            await login(email, password);
             history.push('/');
         } catch (error: any) {
             setError(error.response?.data?.message || 'Login failed. Please try again.');
@@ -33,6 +36,13 @@ const LoginForm: React.FC = () => {
             setIsLoading(false);
         }
     };
+
+    const handleSubmit = (e: React.FormEvent) => {
+        e.preventDefault();
+        return signIn(formData.email, formData.password);
+    };
+
+    const handleDemo = () => signIn(DEMO_EMAIL, DEMO_PASSWORD);
 
     return (
         <div className="container mt-5">
@@ -81,6 +91,21 @@ const LoginForm: React.FC = () => {
                                     {isLoading ? 'Signing In...' : 'Sign In'}
                                 </button>
                             </form>
+                            <div className="border rounded p-3 mt-3 bg-light">
+                                <div className="fw-bold mb-1">Just looking around?</div>
+                                <div className="small text-muted mb-2">
+                                    Demo member account (shared, resets regularly):<br />
+                                    <code>{DEMO_EMAIL}</code> / <code>{DEMO_PASSWORD}</code>
+                                </div>
+                                <button
+                                    type="button"
+                                    className="btn btn-outline-secondary w-100"
+                                    onClick={handleDemo}
+                                    disabled={isLoading}
+                                >
+                                    Try the demo
+                                </button>
+                            </div>
                             <div className="text-center mt-3">
                                 <p>Don't have an account? <Link to="/register">Sign up here</Link></p>
                             </div>
