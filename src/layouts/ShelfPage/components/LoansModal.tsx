@@ -1,4 +1,5 @@
 import ShelfCurrentLoans from '../../../models/ShelfCurrentLoans';
+import { BookCover } from '../../Utils/BookCover';
 
 export const LoansModal: React.FC<{
     shelfCurrentLoan: ShelfCurrentLoans;
@@ -49,12 +50,7 @@ export const LoansModal: React.FC<{
                                                 alt='Book'
                                             />
                                         ) : (
-                                            <img
-                                                src={require('./../../../Images/BooksImages/book-luv2code-1000.png')}
-                                                width='56'
-                                                height='87'
-                                                alt='Book'
-                                            />
+                                            <BookCover title={props.shelfCurrentLoan.book.title} author={props.shelfCurrentLoan.book.author} category={props.shelfCurrentLoan.book.category} width={56} height={87} />
                                         )}
                                     </div>
                                     <div className='col-10'>

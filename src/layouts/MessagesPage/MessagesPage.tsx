@@ -1,9 +1,12 @@
 import { useState } from 'react';
 import { PostNewMessage } from './components/PostNewMessage';
 import { Messages } from './components/Messages';
+import { useUnread } from '../../context/UnreadContext';
+import { UnreadBadge } from '../Utils/UnreadBadge';
 
 export const MessagesPage = () => {
     const [messagesClick, setMessagesClick] = useState(false);
+    const { userUnread } = useUnread();
 
     return (
         <div className='container'>
@@ -35,6 +38,7 @@ export const MessagesPage = () => {
                             aria-selected='false'
                         >
                             Q/A Response/Pending
+                            <UnreadBadge count={userUnread} label='unread responses' />
                         </button>
                     </div>
                 </nav>

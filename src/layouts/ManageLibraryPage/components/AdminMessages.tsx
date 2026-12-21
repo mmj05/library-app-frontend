@@ -5,9 +5,12 @@ import { Pagination } from '../../Utils/Pagination';
 import { SpinnerLoading } from '../../Utils/SpinnerLoading';
 import { AdminMessage } from './AdminMessage';
 import { apiService } from '../../../lib/apiService';
+import { useUnread } from '../../../context/UnreadContext';
 
 export const AdminMessages = () => {
     const { authState } = useAuth();
+    const { adminUnread, refreshUnread } = useUnread();
+    const [newIds, setNewIds] = useState<Set<number>>(new Set());
 
     // Normal Loading Pieces
     const [isLoadingMessages, setIsLoadingMessages] = useState(true);
@@ -28,8 +31,21 @@ export const AdminMessages = () => {
         const fetchUserMessages = async () => {
             if (authState && authState.isAuthenticated) {
                 const messagesResponseJson = await apiService.getAdminMessages(currentPage - 1, messagesPerPage);
-                setMessages(messagesResponseJson._embedded.messages);
+                setMessages(messagesResponseJson.content);
                 setTotalPages(messagesResponseJson.page.totalPages);
+
+                const unseen: number[] = messagesResponseJson.content
+                    .filter((m: MessageModel) => m.adminRead === false && m.id !== undefined)
+                    .map((m: MessageModel) => m.id as number);
+                if (unseen.length > 0 || adminUnread > 0) {
+                    setNewIds((prev) => {
+                        const next = new Set(prev);
+                        unseen.forEach((id) => next.add(id));
+                        return next;
+                    });
+                    await apiService.markAdminMessagesRead();
+                    await refreshUnread();
+                }
             }
             setIsLoadingMessages(false);
         };
@@ -38,7 +54,7 @@ export const AdminMessages = () => {
             setHttpError(error.message);
         });
         window.scrollTo(0, 0);
-    }, [authState, currentPage, btnSubmit, messagesPerPage]);
+    }, [authState, currentPage, btnSubmit, messagesPerPage, adminUnread, refreshUnread]);
 
     if (isLoadingMessages) {
         return <SpinnerLoading />;
@@ -67,7 +83,12 @@ export const AdminMessages = () => {
                 <>
                     <h5>Pending Q/A: </h5>
                     {messages.map((message) => (
-                        <AdminMessage message={message} key={message.id} submitResponseToQuestion={submitResponseToQuestion}/>
+                        <div key={message.id}>
+                            {message.id !== undefined && newIds.has(message.id) && (
+                                <span className='badge bg-danger mt-2'>New question</span>
+                            )}
+                            <AdminMessage message={message} submitResponseToQuestion={submitResponseToQuestion}/>
+                        </div>
                     ))}
                 </>
             ) : (

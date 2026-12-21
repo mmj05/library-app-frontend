@@ -9,6 +9,7 @@ import { LatestReviews } from './LatestReviews';
 import { useParams } from 'react-router-dom';
 import ReviewRequestModel from '../../models/ReviewRequestModel';
 import { apiService } from '../../lib/apiService';
+import { BookCover } from '../Utils/BookCover';
 
 export const BookCheckoutPage = () => {
     const { authState } = useAuth();
@@ -37,6 +38,7 @@ export const BookCheckoutPage = () => {
 
     // Payment
     const [displayError, setDisplayError] = useState(false);
+    const [checkoutErrorMessage, setCheckoutErrorMessage] = useState('Please pay outstanding fees and/or return late book(s).');
 
     const { bookId } = useParams<{ bookId: string }>();
 
@@ -203,7 +205,7 @@ export const BookCheckoutPage = () => {
             setDisplayError(true);
             
             // Handle specific error cases
-            if (error.response?.status === 400) {
+            if (error.response?.status === 400 || error.response?.status === 409) {
                 const errorData = error.response.data;
                 
                 // Check if it's already a parsed object or a string
@@ -218,6 +220,11 @@ export const BookCheckoutPage = () => {
                 }
                 
                 // Handle outstanding fees error
+                // Business-rule errors from the API carry a user-facing message
+                if (parsedError?.message) {
+                    setCheckoutErrorMessage(parsedError.message);
+                    return;
+                }
                 if (parsedError.error === 'Outstanding fees' || parsedError.error === 'Book unavailable') {
                     // The error message will be displayed by the displayError state
                     // Don't throw an error, just return to show the UI error message
@@ -275,7 +282,7 @@ export const BookCheckoutPage = () => {
             <div className='container d-none d-lg-block'>
                 {displayError && (
                     <div className='alert alert-danger mt-3' role='alert'>
-                        Please pay outstanding fees and/or return late book(s).
+                        {checkoutErrorMessage}
                     </div>
                 )}
                 <div className='row mt-5'>
@@ -288,12 +295,7 @@ export const BookCheckoutPage = () => {
                                 alt='Book'
                             />
                         ) : (
-                            <img
-                                src={require('./../../Images/BooksImages/book-luv2code-1000.png')}
-                                width='226'
-                                height='349'
-                                alt='Book'
-                            />
+                            <BookCover title={book?.title} author={book?.author} category={book?.category} width={226} height={349} />
                         )}
                     </div>
                     <div className='col-4 col-md-4 container'>
@@ -328,7 +330,7 @@ export const BookCheckoutPage = () => {
             <div className='container d-lg-none mt-5'>
                 {displayError && (
                     <div className='alert alert-danger mt-3' role='alert'>
-                        Please pay outstanding fees and/or return late book(s).
+                        {checkoutErrorMessage}
                     </div>
                 )}
                 <div className='d-flex justify-content-center align-items-center'>
@@ -340,12 +342,7 @@ export const BookCheckoutPage = () => {
                             alt='Book'
                         />
                     ) : (
-                        <img
-                            src={require('./../../Images/BooksImages/book-luv2code-1000.png')}
-                            width='226'
-                            height='349'
-                            alt='Book'
-                        />
+                        <BookCover title={book?.title} author={book?.author} category={book?.category} width={226} height={349} />
                     )}
                 </div>
                 <div className='mt-4'>

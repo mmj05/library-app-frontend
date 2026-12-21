@@ -11,6 +11,7 @@ import { MessagesPage } from './layouts/MessagesPage/MessagesPage';
 import { ManageLibraryPage } from './layouts/ManageLibraryPage/ManageLibraryPage';
 import { PaymentPage } from './layouts/PaymentPage/PaymentPage';
 import { AuthProvider } from './context/AuthContext';
+import { UnreadProvider } from './context/UnreadContext';
 import LoginForm from './Auth/LoginForm';
 import RegisterForm from './Auth/RegisterForm';
 import ProtectedRoute from './components/ProtectedRoute';
@@ -18,6 +19,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 export const App = () => {
     return (
         <AuthProvider>
+            <UnreadProvider>
             <div className='d-flex flex-column min-vh-100'>
                 <Navbar />
                 <div className='flex-grow-1'>
@@ -59,6 +61,7 @@ export const App = () => {
                 </div>
                 <Footer />
             </div>
+            </UnreadProvider>
         </AuthProvider>
     );
 };
